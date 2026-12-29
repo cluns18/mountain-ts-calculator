@@ -118,9 +118,11 @@ html, body { background: #F2EDE0; }
     border-radius: 999px;
 }
 
+@media (hover: hover) {
 .btnColor:hover {
     background-color: #7E3517;
     border-color: #7E3517;
+}
 }
 
 .btnInactive {
@@ -149,6 +151,7 @@ html, body { background: #F2EDE0; }
     z-index: -1;
 }
 
+@media (hover: hover) {
 .btnInactive:hover::before {
     width: 100%;
 }
@@ -156,6 +159,7 @@ html, body { background: #F2EDE0; }
 .btnInactive:hover {
     color: #FFFFFF;
     border-color: #A34A22;
+}
 }
 
 /* ── Inputs ── */
@@ -320,4 +324,12 @@ html, body { background: #F2EDE0; }
     .counter-pill { padding: 4px 12px !important; gap: 8px !important; }
     .counter-pill span:first-child { font-size: 0.7rem !important; }
     .counter-pill span:last-child { font-size: 0.8rem !important; }
+}
+
+/* Framed on a laptop or desktop: the store page sizes the frame to the screen under its pinned header
+   (about 570px on a 1280x720 screen), so the card follows the frame's height instead of a fixed 600px.
+   The steps fit without scrolling inside, and Prev / Next stay on screen. Phones already fill the frame. */
+@media (min-width: 769px) {
+    html.obg-framed .slide-container { padding: 8px 16px; }
+    html.obg-framed .slide-page { height: min(600px, calc(100vh - 16px)); }
 }
