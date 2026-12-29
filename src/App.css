@@ -118,9 +118,11 @@ html, body { background: #F2EDE0; }
     border-radius: 999px;
 }
 
+@media (hover: hover) {
 .btnColor:hover {
     background-color: #7E3517;
     border-color: #7E3517;
+}
 }
 
 .btnInactive {
@@ -149,6 +151,7 @@ html, body { background: #F2EDE0; }
     z-index: -1;
 }
 
+@media (hover: hover) {
 .btnInactive:hover::before {
     width: 100%;
 }
@@ -156,6 +159,7 @@ html, body { background: #F2EDE0; }
 .btnInactive:hover {
     color: #FFFFFF;
     border-color: #A34A22;
+}
 }
 
 /* ── Inputs ── */
@@ -320,4 +324,27 @@ html, body { background: #F2EDE0; }
     .counter-pill { padding: 4px 12px !important; gap: 8px !important; }
     .counter-pill span:first-child { font-size: 0.7rem !important; }
     .counter-pill span:last-child { font-size: 0.8rem !important; }
+}
+
+/* Framed on a laptop or desktop: the store page sizes the frame to the screen under its pinned header
+   (about 570px on a 1280x720 screen), so the card follows the frame's height instead of a fixed 600px.
+   The steps fit without scrolling inside, and Prev / Next stay on screen. Phones already fill the frame. */
+@media (min-width: 769px) {
+    html.obg-framed .slide-container { padding: 8px 16px; }
+    html.obg-framed .slide-page { height: min(600px, calc(100vh - 16px)); }
+}
+
+/* Framed on a short laptop screen (the frame is about 570px on a 1280x720 screen): the garment picture
+   and the style buttons give up some height so the style step fits without scrolling inside. */
+@media (min-width: 769px) and (max-height: 600px) {
+    html.obg-framed .slide-content img.garment-img { max-height: 160px; }
+    html.obg-framed .garment-buttons button { min-height: 44px; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+}
+/* The narrowest phones (a 320px Galaxy S9+ leaves the frame about 290px): the size grid's four columns
+   may shrink below their content, so the fourth size no longer runs off the right edge. */
+@media (max-width: 340px) {
+    .size-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .size-cell { padding: 4px 0 2px !important; }
+    .size-input { width: 24px !important; }
+    .size-btn { width: 14px !important; height: 14px !important; }
 }
